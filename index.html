@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ❤️</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script> -->
+   <link rel="icon" href="favicon.png" type="image/png">
+
+</head>
+
+<body>
+
+
+
+  <div class="music-control" id="musicToggle">🎵 Play Music</div>
+
+  <div class="container">
+
+    <div id="lockScreen">
+      <div class="lock-box">
+        <h1>💖 A Special Surprise 💖</h1>
+        <p>Enter the secret password</p>
+        <input type="password" id="passwordInput" placeholder="Password 💌">
+        <button onclick="unlock()">Unlock 🔓</button>
+        <p id="errorText"></p>
+      </div>
+    </div>
+
+    <!-- SCREEN 1 -->
+    <div id="screen1">
+      <div class="sticker">
+        <img src="images\Brdy_cat.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='😻💕';">
+      </div>
+      <h1>🎉 Happy Birthday Sweet Heart 🎂</h1>
+      <p style="font-size: 20px; margin: 20px 0;">Today is your special day! ✨</p>
+      <button id="startBtn">Start 💖</button>
+    </div>
+
+    <!-- SCREEN - QR Code -->
+    <!-- <div id="screenQR" class="hidden">
+  <div class="qr-section">
+    <h2>💖 Scan to Open 💖</h2>
+    <p>Share this QR code with your love!</p>
+    <div id="qrcode"></div>
+    <p class="qr-instructions">📱 Scan this code with your phone camera to open this birthday surprise!</p>
+    <button id="continueBtn" style="margin-top: 20px;">Continue 💕</button>
+  </div>
+</div> -->
+
+    <!-- SCREEN 2 -->
+    <div id="screen2" class="hidden">
+      <div class="sticker">
+        <img src="images\cute_cat.webp" onerror="this.style.display='none'; this.parentElement.innerHTML='😻💕';">
+      </div>
+      <h2>Do you love me? 💕</h2>
+      <p style="font-size: 18px; margin: 20px 0;">Be honest now... 😊</p>
+      <button id="yesBtn">Yes! 😘</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+
+    <!-- SCREEN 3 -->
+    <div id="screen3" class="hidden">
+      <div class="sticker">
+        <img src="images\cat_with_gun.gif" onerror="this.style.display='none'; this.parentElement.innerHTML='😾🔫';">
+      </div>
+      <h2>😾 How Dare You?</h2>
+      <p style="font-size: 20px; margin: 20px 0;">Acha Ayesha ji theek hai! 😤</p>
+      <button id="yesBtn2">Okay Yes! 😅</button>
+      <button id="runNo">Still No 😏</button>
+    </div>
+
+    <!-- SCREEN 4 -->
+    <div id="screen4" class="hidden">
+      <div class="sticker">
+        <img src="images\happy_cat.png" onerror="this.style.display='none'; this.parentElement.innerHTML='😻💖';">
+      </div>
+      <h1>💖 I know you love me! 💖</h1>
+      <p style="font-size: 22px; margin: 20px 0;">Now lets see some images 🥰</p>
+
+      <div class="gallery-wrapper">
+        <div class="gallery" id="gallery">
+          <div class="card">
+            <div class="card-content">
+              <img src="images\IMG_4274.JPG (11).jpeg"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='❤️';">
+            </div>
+            <p>Yar srsly idk what to say here.You're looking soo funny😹. Kya soch kar ye banda tha?.Muskrati raha
+              karein. </p>
+          </div>
+          <div class="card">
+            <div class="card-content">
+              <img src="images\IMG_4275.JPG (2).jpeg"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='😊';">
+            </div>
+            <p>Kam karda pata lagda. Jisne maari tika ke maari changa hoya🤣.Ayesha chupi.Koi na khush rha kro</p>
+          </div>
+          <div class="card">
+            <div class="card-content">
+              <img src="images\IMG_4276.JPG (4).jpeg"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='💑';">
+            </div>
+            <p>🤣🤣🤣 Kela Sahab is mai ye nahin pata lag rha ke ye waqayi Ayesha hai.So chapri Ayesha kela😹.Ese hei
+              hansa kro</p>
+          </div>
+          <div class="card">
+            <div class="card-content">
+              <img src="images\WhatsApp Image 2026-02-05 at 4.11.37 AM.jpeg"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='😍';">
+            </div>
+            <p>Ab kuch zara idhr bhi dekh lein ahm ahm🫣.Gajra or ye time to yaad hei hoga na❤️.Good Memories. </p>
+          </div>
+          <div class="card">
+            <div class="card-content">
+              <img src="images\WhatsApp Image 2026-02-05 at 4.12.13 AM.jpeg"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='💘';">
+            </div>
+            <p>First pic of us together💘.I know i'm looking chutiya but atleast i'm with you🥰 Never forgetting this
+              day hand in hand🫣</p>
+          </div>
+        </div>
+      </div>
+      <button id="toCake">Cut the Cake 🎂</button>
+    </div>
+
+    <!-- SCREEN 5 -->
+    <div id="screenCake" class="hidden">
+      <h1>🎂 Time to Cut the Cake! 🎉</h1>
+      <p style="font-size: 20px; margin: 20px 0;">Click the cake! 💖</p>
+      <div class="cake" id="cakeDiv">
+        <img src="images\WhatsApp Image 2026-02-05 at 4.27.04 AM.jpeg"
+          onerror="this.style.display='none'; this.parentElement.innerHTML='🎂';">
+      </div>
+      <p id="cakeMessage" style="font-size: 24px; margin-top: 20px; font-weight: bold;"></p>
+      <button id="toLetter" class="hidden" style="margin-top: 20px;">Read My Letter 💌</button>
+    </div>
+
+    <!-- SCREEN 6 - Love Letter -->
+    <div id="screenLetter" class="hidden">
+      <div class="love-letter">
+        <div class="letter-header">
+          <h1>💖 A Letter For You 💖</h1>
+          <p>From my heart to yours...</p>
+        </div>
+
+        <div class="letter-content">
+          <p>Dear [Ayesha],</p>
+
+          <p>Happy Birthday to the most amazing girl! On this special day, I want you to know how much you
+            mean to me and how grateful I am to have you by my side.</p>
+
+          <p>Apke sath guzra har lamha acha tha or rhay ga, Kela khaya kro cute lgti ho par zyada nahin, mene socha
+            nahin tha kabhi
+            ke hamara esa bond ban jaye ga. Apke anay se life mai khushi si agyi hai sab kuch jese acha hogya hai.Jitna
+            time hai aik dusre sath acha guzarein ge hamara milna to aik itefaaq tha bht khubsoorat itefaq OR uske baad
+            sab 'MOMENTS' bhi bht achat thay...Ahm.</p>
+
+          <p>Mai hamesha apke liye available hu, dukh mai bhi khushi mai bhi, Call me whenever you want Text me whenever
+            you want, Mai apse kabhi tang nahin aou ga na bore hu ga.
+            I'm with you through your up and downs. You deserve all the happiness in the world, I genuinely got upset
+            when you cry To na roya karo madam. Hamesha khush rha kro hansti
+            Muskurati or Bakchodi bhi krti rha kro OR ye baat baat par 'Maa Chuda' kehna chor dein.Kisi ne koi baat krni
+            ho wo bulaye agay se kehna 'karo bakwas'🤣(haha).Mazaydar ho ap.Stone Ove! ye jagah mujhe hamesha yaad rhay gi.</p>
+
+          <p>Thank you for being you – for your kindness, your yaqiaan, your love, and for choosing to share your
+            moments
+            with me. Here's to many more birthdays together, creating beautiful memories and never forgetting
+            eachother.Mujhe lagta hai aksar ke thora time hai aik dusre sath lekin jitna bhi hai isko waste kiye bajaye
+            achay se spend kiya jaye (Risk Takers are Life Makers).Zindagi se darna choro khud ke liye jeena shuru kro
+            Memories bnao ye waqt thori dubara ata Na phr waqt ata Na phr wo log To mauhtarma jab plan ban rha ho to
+            agree ho jaya kro.Baqi ye special din apka bht bht acha guzray Bht mubarak ho apko apka (Pedaish ka
+            din).Mujhe aik baat yaad agyi 'May God bless the dinasour that died to make fossilfuel that turned to become
+            petrol in the car that took your mom to the hospital to give birth to you..' Bhool na jana mujhe
+            kbhi....Happiest Birthday To You Dear❤️.
+          </p>
+
+          <p>You're my Greatest Friend (BabyGirl)! 💕</p>
+        </div>
+
+        <div class="letter-signature">
+          <p>From Your Daddy,</p>
+          <p>[M.Hassan] ❤️</p>
+        </div>
+
+        <div class="letter-footer">
+          <div class="emoji-hearts">💕 💖 💗 💝 💘</div>
+          <button id="finalBtn" style="margin-top: 30px;">Thank You 💖</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 7 - The End -->
+    <div id="screenEnd" class="hidden">
+      <div class="sticker">
+        <img src="images\happy_cat.png" onerror="this.style.display='none'; this.parentElement.innerHTML='😻💖';">
+      </div>
+      <h1>Thank You For Everything! 💕</h1>
+      <p style="font-size: 24px; margin: 30px 0;">I never forget You and our MEMORIES. ✨</p>
+      <p style="font-size: 20px; margin: 20px 0;">Happy Birthday Once Again! 🎂🎉</p>
+      <div style="font-size: 60px; margin: 30px 0;">💖 💕 💗 💝 💘 💖</div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
